@@ -187,7 +187,7 @@ sudo systemctl enable tg-server-report
 sudo systemctl start tg-server-report
 ```
 
-### 9А. Проверить статус и логи службы
+### Проверить статус и логи службы
 
 ```bash
 sudo systemctl status tg-server-report
@@ -227,7 +227,7 @@ docker compose up -d --build
 
 Флаг `-d` запускает контейнер в фоне, `--build` пересобирает образ из `Dockerfile`.
 
-### 8Б. Проверить, что бот работает
+### Проверить, что бот работает
 
 ```bash
 docker compose ps
@@ -236,8 +236,6 @@ docker compose logs -f
 
 `logs -f` это вывод логов в реальном времени, аналог `journalctl -f` из варианта с systemd.
 Команда `/status` в Telegram должна вернуть текущее состояние сервера.
-
-### Обновление (Docker)
 
 ### Остановка
 
