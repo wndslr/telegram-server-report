@@ -104,6 +104,7 @@ cd ~/tgServerReport
 ### 5. Настроить `.env`
 
 ```bash
+cd ~/tgServerReport
 cp .env.example .env
 nano .env
 ```
