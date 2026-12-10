@@ -1,0 +1,17 @@
+services:
+  tg-server-report:
+    build: .
+    container_name: tg-server-report
+    restart: unless-stopped
+    env_file:
+      - .env
+    # Важная деталь для реализации через Docker
+    # pid, host и примонтированные /proc, /sys, диск хоста нужны,
+    # чтобы psutil видел реальные метрики сервера, а не самого контейнера, иначе в бот будут слаться метрики контейнера.
+    pid: host
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/hostfs:ro
+    environment:
+      - PROCFS_PATH=/host/proc
